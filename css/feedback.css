@@ -1,0 +1,112 @@
+@keyframes pulse {
+    0% { transform: scale(1.1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1.1); }
+}
+
+.feedback-icon {
+    filter: drop-shadow(0 0 2px rgba(0,0,0,0.1));
+}
+
+.feedback-icon:hover {
+    filter: drop-shadow(0 0 4px rgba(0,0,0,0.2));
+}
+
+.feedback-icon.selected {
+    opacity: 1 !important;
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 8px rgba(255,215,0,0.5));
+}
+
+.feedback-wrapper {
+    display: inline-block;
+}
+
+.feedback-wrapper::after {
+    content: 'Provide a Feedback';
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 14px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.feedback-wrapper:hover::after {
+    opacity: 1;
+}
+
+#feedbackModal .modal-content {
+    border-radius: 20px;
+    background-color: black;
+    color: white;
+}
+
+#feedbackModal .modal-title {
+    font-weight: 500;
+}
+
+#feedbackModal .form-control,
+#feedbackModal .form-select {
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    color: white;
+}
+
+#feedbackModal .form-control:focus,
+#feedbackModal .form-select:focus {
+    background-color: #262626;
+    border-color: #404040;
+    box-shadow: none;
+}
+
+#feedbackModal .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Add these styles to fix modal issues */
+body.modal-open {
+    overflow: auto !important;
+    padding-right: 0 !important;
+}
+
+.modal-backdrop {
+    opacity: 0.5;
+}
+
+/* Ensure modal doesn't prevent clicking */
+.modal {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.modal-dialog {
+    pointer-events: auto;
+}
+
+/* Fix for stacked modals */
+.modal-backdrop + .modal-backdrop {
+    display: none;
+}
+
+/* Ensure body scroll works */
+html.swal2-shown,
+body.swal2-shown {
+    overflow-y: auto !important;
+    padding-right: 0 !important;
+}
+
+/* Fix SweetAlert2 container */
+.swal2-container {
+    padding-right: 0 !important;
+}
+
+.swal2-popup {
+    padding: 1em;
+}

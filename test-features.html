@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart & Variant Features Test</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2>Cart & Variant Features Test</h2>
+        
+        <div class="row">
+            <div class="col-md-12">
+                <h4>Testing Instructions:</h4>
+                <ol>
+                    <li><strong>Feature 1 - Direct Cart Addition:</strong>
+                        <ul>
+                            <li>For products WITHOUT variants: Click "Add to Cart" button should add item immediately</li>
+                            <li>Clicking again should increment quantity instead of adding duplicate</li>
+                            <li>No modal should appear for products without variants</li>
+                        </ul>
+                    </li>
+                    <li><strong>Feature 2 - Variant Image Support:</strong>
+                        <ul>
+                            <li>For products WITH variants AND multiple images: Variant modal should show image thumbnails</li>
+                            <li>Clicking different variants should cycle through available images</li>
+                            <li>Clicking thumbnail images should update the main image display</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <h4>What was implemented:</h4>
+                
+                <h5>1. Direct Cart Addition (Non-Variant Products)</h5>
+                <ul>
+                    <li>✅ Modified cart button click handler in MERCH.php to check for variants</li>
+                    <li>✅ If no variants: Extract product data directly from button attributes</li>
+                    <li>✅ Call cart.js or addToCartDirect function for immediate addition</li>
+                    <li>✅ Enhanced addToCartDirect to check existing cart items and increment instead of duplicate</li>
+                    <li>✅ Updated cart.js addToCart method to handle both direct calls and button extraction</li>
+                    <li>✅ Added proper loading states and success messages</li>
+                </ul>
+
+                <h5>2. Variant Image Support</h5>
+                <ul>
+                    <li>✅ Added data-product-images attribute to cart buttons with JSON array of all images</li>
+                    <li>✅ Enhanced variant modal HTML with thumbnail container</li>
+                    <li>✅ Added CSS styles for image thumbnails with hover and active states</li>
+                    <li>✅ Modified showVariantModal function to:</li>
+                    <ul>
+                        <li>Parse multiple images from data attribute</li>
+                        <li>Generate clickable thumbnails when multiple images exist</li>
+                        <li>Add click handlers for thumbnail image switching</li>
+                    </ul>
+                    <li>✅ Enhanced variant option click to cycle through images based on variant index</li>
+                    <li>✅ Added proper error handling for image loading</li>
+                </ul>
+
+                <h5>3. Code Integration</h5>
+                <ul>
+                    <li>✅ Maintained backward compatibility with existing cart functionality</li>
+                    <li>✅ Used existing ajax/cart_operations.php API</li>
+                    <li>✅ Integrated with existing toast notification system</li>
+                    <li>✅ Updated both MERCH.php direct calls and cart.js event handlers</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="alert alert-info">
+                    <h5><i class="fas fa-info-circle"></i> Testing Instructions:</h5>
+                    <p>1. Go to <strong>MERCH.php</strong> to test the features</p>
+                    <p>2. Find products without variants and test direct cart addition</p>
+                    <p>3. Find products with variants and multiple images to test the image switching</p>
+                    <p>4. Check that cart count updates correctly in the header</p>
+                    <p>5. Verify no duplicate items are created when clicking the same product multiple times</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <a href="MERCH.php" class="btn btn-primary btn-lg">
+                    <i class="fas fa-shopping-bag"></i> Test Features on MERCH Page
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+.post-comments-preview {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.show-comments-btn {
+    text-decoration: none;
+    color: #666;
+    font-size: 0.9em;
+    padding: 5px 0;
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+.show-comments-btn:hover {
+    text-decoration: underline;
+}
+
+.comment {
+    border-left: 3px solid #dee2e6;
+    padding-left: 15px;
+    margin-bottom: 15px;
+}
+
+@keyframes shake {
+    0%, 100% { 
+        transform: translateY(0) rotate(0deg); 
+    }
+    25% { 
+        transform: translateY(-5px) rotate(-2deg); 
+    }
+    50% { 
+        transform: translateY(5px) rotate(2deg); 
+    }
+    75% { 
+        transform: translateY(-5px) rotate(-2deg); 
+    }
+}
+
+.no-discussion-image {
+    max-width: 200px;
+    margin-bottom: 20px;
+    animation: shake 2s infinite;
+    transition: transform 0.3s ease;
+}
+
+.no-discussion-image:hover {
+    transform: scale(1.1);
+}
+
+/* Remove or modify the fixed height */
+.container-fluid.mt-4.custom-margin-left {
+    min-height: 100vh; /* Change from fixed height to minimum height */
+    height: auto; /* Allow container to grow */
+    padding-bottom: 2rem; /* Add padding at bottom to prevent content from touching footer */
+    margin-bottom: 2rem; /* Add margin to separate from footer */
+}
+
+/* Add styles for comments container */
+.comments-section {
+    max-height: none; /* Remove any max-height restriction */
+    overflow: visible; /* Allow content to flow naturally */
+}
+
+/* Ensure footer stays at bottom */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Make the main content area flexible */
+.main-content {
+    flex: 1 0 auto;
+}
+
+/* Footer styling */
+.container-fluid.my-0.py-4 {
+    flex-shrink: 0; /* Prevent footer from shrinking */
+    margin-top: auto; /* Push footer to bottom when content is short */
+}

@@ -1,0 +1,40 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
+*.tmp
+
+# PHP / Composer
+/vendor/
+/**/vendor/
+composer.phar
+
+# Node (if present)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# App-specific generated or heavy directories
+Backup/
+uploads/
+admin/uploads/
+assets/js/*.map
+
+# Environment / secrets
+.env
+*.env
+admin/config/dbcon.php
+
+# Caches
+cache/
+*.cache
+
+# Database dumps
+*.sql
+
+# Misc
+*.bak
+*.swp
+*.swo

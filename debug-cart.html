@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart Badge Debug Test</title>
+    <style>
+        .debug-panel {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: #f0f0f0;
+            padding: 15px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 12px;
+            z-index: 10000;
+            max-width: 300px;
+        }
+        .debug-panel h4 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+        .debug-item {
+            margin: 5px 0;
+            padding: 3px;
+            background: white;
+            border: 1px solid #ddd;
+        }
+        .debug-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            margin: 2px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="debug-panel">
+    <h4>Cart Debug Panel</h4>
+    
+    <div class="debug-item">
+        <strong>Cart Badge (.cart-badge):</strong><br>
+        Text: <span id="debugBadgeText">-</span><br>
+        Display: <span id="debugBadgeDisplay">-</span><br>
+        Classes: <span id="debugBadgeClasses">-</span>
+    </div>
+    
+    <div class="debug-item">
+        <strong>Header Cart Count (#headerCartItemCount):</strong><br>
+        Text: <span id="debugHeaderCount">-</span><br>
+        Exists: <span id="debugHeaderExists">-</span>
+    </div>
+    
+    <div class="debug-item">
+        <strong>Page Cart Count (#cartItemCount):</strong><br>
+        Text: <span id="debugPageCount">-</span><br>
+        Exists: <span id="debugPageExists">-</span>
+    </div>
+    
+    <div class="debug-item">
+        <strong>Database Response:</strong><br>
+        Items: <span id="debugDbItems">-</span><br>
+        Total Items: <span id="debugDbTotal">-</span>
+    </div>
+    
+    <button class="debug-button" onclick="updateDebugInfo()">Refresh Debug</button>
+    <button class="debug-button" onclick="testCartLoad()">Test Cart Load</button>
+</div>
+
+<script>
+function updateDebugInfo() {
+    // Check cart badge
+    const cartBadge = document.querySelector('.cart-badge');
+    document.getElementById('debugBadgeText').textContent = cartBadge ? cartBadge.textContent : 'NOT FOUND';
+    document.getElementById('debugBadgeDisplay').textContent = cartBadge ? getComputedStyle(cartBadge).display : 'NOT FOUND';
+    document.getElementById('debugBadgeClasses').textContent = cartBadge ? cartBadge.className : 'NOT FOUND';
+    
+    // Check header cart count
+    const headerCount = document.querySelector('#headerCartItemCount');
+    document.getElementById('debugHeaderCount').textContent = headerCount ? headerCount.textContent : 'NOT FOUND';
+    document.getElementById('debugHeaderExists').textContent = headerCount ? 'YES' : 'NO';
+    
+    // Check page cart count
+    const pageCount = document.querySelector('#cartItemCount');
+    document.getElementById('debugPageCount').textContent = pageCount ? pageCount.textContent : 'NOT FOUND';
+    document.getElementById('debugPageExists').textContent = pageCount ? 'YES' : 'NO';
+}
+
+async function testCartLoad() {
+    try {
+        const response = await fetch('ajax/cart_operations.php?action=get_cart');
+        const data = await response.json();
+        
+        document.getElementById('debugDbItems').textContent = data.success ? data.cart_items.length : 'ERROR';
+        document.getElementById('debugDbTotal').textContent = data.success ? data.summary.total_items : 'ERROR';
+        
+        console.log('Cart API Response:', data);
+    } catch (error) {
+        document.getElementById('debugDbItems').textContent = 'FETCH ERROR';
+        document.getElementById('debugDbTotal').textContent = 'FETCH ERROR';
+        console.error('Error:', error);
+    }
+}
+
+// Auto-update every 2 seconds
+setInterval(updateDebugInfo, 2000);
+
+// Initial load
+updateDebugInfo();
+testCartLoad();
+</script>
+
+</body>
+</html>
